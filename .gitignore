@@ -28,7 +28,3 @@ coverage/
 dist/
 build/
 .tmp/
-
-# Keep application data modules (e.g. src/data/foodLibrary.js)
-!src/data/
-!src/data/**
