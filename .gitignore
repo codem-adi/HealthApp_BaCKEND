@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# local MongoDB data (if running mongod in-project)
+.mongodata/
+data/
+*.wt
+mongod.lock
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# coverage / build
+coverage/
+dist/
+build/
+.tmp/
