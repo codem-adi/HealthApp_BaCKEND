@@ -3,7 +3,7 @@ node_modules/
 
 # local MongoDB data (if running mongod in-project)
 .mongodata/
-data/
+/data/
 *.wt
 mongod.lock
 
@@ -28,3 +28,7 @@ coverage/
 dist/
 build/
 .tmp/
+
+# Keep application data modules (e.g. src/data/foodLibrary.js)
+!src/data/
+!src/data/**

@@ -1,0 +1,220 @@
+/**
+ * Calorie reference per common serving.
+ * kcalPerUnit is for the listed unit.
+ * servingSize = approximate gm/ml for that 1 unit (size varies — adjust qty accordingly).
+ * diet: "veg" | "nonveg" | "both" — used to filter lists by profile preference.
+ * When dietPreference is "veg", nonveg items are hidden unless the client omits the filter.
+ */
+export const FOOD_LIBRARY = [
+  { id: "roti", name: "Roti / Chapati", category: "grains", unit: "piece", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈40 g", diet: "veg" },
+  { id: "paratha", name: "Paratha", category: "grains", unit: "piece", kcalPerUnit: 260, defaultQty: 1, servingSize: "≈80 g", diet: "veg" },
+  { id: "naan", name: "Naan", category: "grains", unit: "piece", kcalPerUnit: 290, defaultQty: 1, servingSize: "≈90 g", diet: "veg" },
+  { id: "rice_white", name: "White rice (cooked)", category: "grains", unit: "cup", kcalPerUnit: 205, defaultQty: 1, servingSize: "≈158 g", diet: "veg" },
+  { id: "rice_brown", name: "Brown rice (cooked)", category: "grains", unit: "cup", kcalPerUnit: 215, defaultQty: 1, servingSize: "≈195 g", diet: "veg" },
+  { id: "poha", name: "Poha", category: "grains", unit: "bowl", kcalPerUnit: 250, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "upma", name: "Upma", category: "grains", unit: "bowl", kcalPerUnit: 230, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "idli", name: "Idli", category: "grains", unit: "piece", kcalPerUnit: 58, defaultQty: 2, servingSize: "≈40 g", diet: "veg" },
+  { id: "dosa", name: "Plain dosa", category: "grains", unit: "piece", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈80 g", diet: "veg" },
+  { id: "uttapam", name: "Uttapam", category: "grains", unit: "piece", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "bread", name: "Bread slice", category: "grains", unit: "slice", kcalPerUnit: 70, defaultQty: 2, servingSize: "≈28 g", diet: "veg" },
+  { id: "oats", name: "Oats (dry)", category: "grains", unit: "cup", kcalPerUnit: 300, defaultQty: 0.5, servingSize: "≈80 g", diet: "veg" },
+  { id: "quinoa", name: "Quinoa (cooked)", category: "grains", unit: "cup", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈185 g", diet: "veg" },
+  { id: "puffed_rice", name: "Puffed rice", category: "grains", unit: "cup", kcalPerUnit: 60, defaultQty: 1, servingSize: "≈15 g", diet: "veg" },
+  { id: "cornflakes", name: "Cornflakes", category: "grains", unit: "cup", kcalPerUnit: 100, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "pasta", name: "Pasta (cooked)", category: "grains", unit: "cup", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈140 g", diet: "veg" },
+  { id: "noodles", name: "Noodles", category: "grains", unit: "bowl", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈250 g", diet: "veg" },
+  { id: "khichdi", name: "Khichdi", category: "grains", unit: "bowl", kcalPerUnit: 240, defaultQty: 1, servingSize: "≈250 g", diet: "veg" },
+  { id: "biryani", name: "Biryani", category: "grains", unit: "plate", kcalPerUnit: 450, defaultQty: 1, servingSize: "≈350 g", diet: "nonveg" },
+  { id: "pulao", name: "Pulao", category: "grains", unit: "bowl", kcalPerUnit: 320, defaultQty: 1, servingSize: "≈250 g", diet: "veg" },
+  { id: "dal", name: "Dal (cooked)", category: "protein", unit: "bowl", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "sambar", name: "Sambar", category: "protein", unit: "bowl", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "rajma", name: "Rajma", category: "protein", unit: "bowl", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "chole", name: "Chole", category: "protein", unit: "bowl", kcalPerUnit: 240, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "paneer", name: "Paneer", category: "protein", unit: "100g", kcalPerUnit: 265, defaultQty: 1, servingSize: "100 g", diet: "veg" },
+  { id: "tofu", name: "Tofu", category: "protein", unit: "100g", kcalPerUnit: 144, defaultQty: 1, servingSize: "100 g", diet: "veg" },
+  { id: "egg_boiled", name: "Boiled egg", category: "protein", unit: "piece", kcalPerUnit: 78, defaultQty: 1, servingSize: "≈50 g", diet: "nonveg" },
+  { id: "egg_omelette", name: "Omelette (2 eggs)", category: "protein", unit: "serving", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈100 g", diet: "nonveg" },
+  { id: "chicken_breast", name: "Chicken breast", category: "protein", unit: "100g", kcalPerUnit: 165, defaultQty: 1, servingSize: "100 g", diet: "nonveg" },
+  { id: "chicken_curry", name: "Chicken curry", category: "protein", unit: "bowl", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈200 g", diet: "nonveg" },
+  { id: "fish_curry", name: "Fish curry", category: "protein", unit: "bowl", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈200 g", diet: "nonveg" },
+  { id: "mutton_curry", name: "Mutton curry", category: "protein", unit: "bowl", kcalPerUnit: 320, defaultQty: 1, servingSize: "≈200 g", diet: "nonveg" },
+  { id: "prawns", name: "Prawns", category: "protein", unit: "100g", kcalPerUnit: 99, defaultQty: 1, servingSize: "100 g", diet: "nonveg" },
+  { id: "sprouts", name: "Sprouts salad", category: "protein", unit: "bowl", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "soya_chunks", name: "Soya chunks", category: "protein", unit: "cup", kcalPerUnit: 170, defaultQty: 1, servingSize: "≈50 g dry", diet: "veg" },
+  { id: "peanut_butter", name: "Peanut butter", category: "protein", unit: "tbsp", kcalPerUnit: 94, defaultQty: 1, servingSize: "≈16 g", diet: "veg" },
+  { id: "whey", name: "Whey protein scoop", category: "protein", unit: "scoop", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈30 g", diet: "nonveg" },
+  { id: "curd", name: "Curd / Yogurt", category: "protein", unit: "cup", kcalPerUnit: 100, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "milk", name: "Milk (full fat)", category: "protein", unit: "cup", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈240 ml", diet: "veg" },
+  { id: "milk_skim", name: "Milk (skim)", category: "protein", unit: "cup", kcalPerUnit: 90, defaultQty: 1, servingSize: "≈240 ml", diet: "veg" },
+  { id: "sabzi", name: "Mixed vegetable sabzi", category: "veg", unit: "bowl", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "aloo_gobi", name: "Aloo gobi", category: "veg", unit: "bowl", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "palak", name: "Palak / Spinach", category: "veg", unit: "bowl", kcalPerUnit: 90, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "bhindi", name: "Bhindi fry", category: "veg", unit: "bowl", kcalPerUnit: 160, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "salad", name: "Green salad", category: "veg", unit: "bowl", kcalPerUnit: 60, defaultQty: 1, servingSize: "≈120 g", diet: "veg" },
+  { id: "cucumber", name: "Cucumber", category: "veg", unit: "piece", kcalPerUnit: 16, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "tomato", name: "Tomato", category: "veg", unit: "piece", kcalPerUnit: 22, defaultQty: 1, servingSize: "≈120 g", diet: "veg" },
+  { id: "carrot", name: "Carrot", category: "veg", unit: "piece", kcalPerUnit: 25, defaultQty: 1, servingSize: "≈60 g", diet: "veg" },
+  { id: "potato_boiled", name: "Boiled potato", category: "veg", unit: "piece", kcalPerUnit: 130, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "sweet_potato", name: "Sweet potato", category: "veg", unit: "piece", kcalPerUnit: 112, defaultQty: 1, servingSize: "≈130 g", diet: "veg" },
+  { id: "corn", name: "Sweet corn", category: "veg", unit: "cup", kcalPerUnit: 130, defaultQty: 1, servingSize: "≈165 g", diet: "veg" },
+  { id: "mushroom", name: "Mushroom stir fry", category: "veg", unit: "bowl", kcalPerUnit: 110, defaultQty: 1, servingSize: "≈120 g", diet: "veg" },
+  { id: "banana", name: "Banana", category: "fruit", unit: "piece", kcalPerUnit: 105, defaultQty: 1, servingSize: "≈120 g", diet: "veg" },
+  { id: "apple", name: "Apple", category: "fruit", unit: "piece", kcalPerUnit: 95, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "orange", name: "Orange", category: "fruit", unit: "piece", kcalPerUnit: 62, defaultQty: 1, servingSize: "≈130 g", diet: "veg" },
+  { id: "mango", name: "Mango", category: "fruit", unit: "piece", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "papaya", name: "Papaya", category: "fruit", unit: "cup", kcalPerUnit: 55, defaultQty: 1, servingSize: "≈140 g", diet: "veg" },
+  { id: "watermelon", name: "Watermelon", category: "fruit", unit: "cup", kcalPerUnit: 46, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "grapes", name: "Grapes", category: "fruit", unit: "cup", kcalPerUnit: 104, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "guava", name: "Guava", category: "fruit", unit: "piece", kcalPerUnit: 68, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "pomegranate", name: "Pomegranate", category: "fruit", unit: "cup", kcalPerUnit: 144, defaultQty: 1, servingSize: "≈175 g", diet: "veg" },
+  { id: "berries", name: "Mixed berries", category: "fruit", unit: "cup", kcalPerUnit: 70, defaultQty: 1, servingSize: "≈140 g", diet: "veg" },
+  { id: "dates", name: "Dates", category: "fruit", unit: "piece", kcalPerUnit: 20, defaultQty: 3, servingSize: "≈7 g", diet: "veg" },
+  { id: "raisins", name: "Raisins", category: "fruit", unit: "tbsp", kcalPerUnit: 30, defaultQty: 1, servingSize: "≈10 g", diet: "veg" },
+  { id: "samosa", name: "Samosa", category: "snacks", unit: "piece", kcalPerUnit: 250, defaultQty: 1, servingSize: "≈80 g", diet: "veg" },
+  { id: "pakora", name: "Pakora", category: "snacks", unit: "piece", kcalPerUnit: 80, defaultQty: 3, servingSize: "≈25 g", diet: "veg" },
+  { id: "vada", name: "Medu vada", category: "snacks", unit: "piece", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈50 g", diet: "veg" },
+  { id: "bhel", name: "Bhel puri", category: "snacks", unit: "plate", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "pani_puri", name: "Pani puri (6)", category: "snacks", unit: "serving", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈120 g", diet: "veg" },
+  { id: "chips", name: "Potato chips", category: "snacks", unit: "pack", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "popcorn", name: "Popcorn", category: "snacks", unit: "cup", kcalPerUnit: 55, defaultQty: 2, servingSize: "≈8 g", diet: "veg" },
+  { id: "biscuits", name: "Biscuits", category: "snacks", unit: "piece", kcalPerUnit: 45, defaultQty: 2, servingSize: "≈10 g", diet: "veg" },
+  { id: "cookies", name: "Cookies", category: "snacks", unit: "piece", kcalPerUnit: 70, defaultQty: 1, servingSize: "≈15 g", diet: "veg" },
+  { id: "namkeen", name: "Namkeen mix", category: "snacks", unit: "handful", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "nuts_mix", name: "Mixed nuts", category: "snacks", unit: "handful", kcalPerUnit: 170, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "almonds", name: "Almonds", category: "snacks", unit: "piece", kcalPerUnit: 7, defaultQty: 10, servingSize: "≈1.2 g", diet: "veg" },
+  { id: "walnuts", name: "Walnuts", category: "snacks", unit: "piece", kcalPerUnit: 26, defaultQty: 4, servingSize: "≈4 g", diet: "veg" },
+  { id: "cashews", name: "Cashews", category: "snacks", unit: "piece", kcalPerUnit: 9, defaultQty: 10, servingSize: "≈1.6 g", diet: "veg" },
+  { id: "protein_bar", name: "Protein bar", category: "snacks", unit: "bar", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈60 g", diet: "veg" },
+  { id: "energy_bar", name: "Energy bar", category: "snacks", unit: "bar", kcalPerUnit: 230, defaultQty: 1, servingSize: "≈50 g", diet: "veg" },
+  { id: "sandwich", name: "Veg sandwich", category: "snacks", unit: "piece", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "burger", name: "Burger", category: "snacks", unit: "piece", kcalPerUnit: 350, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "pizza_slice", name: "Pizza slice", category: "snacks", unit: "slice", kcalPerUnit: 270, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "fries", name: "French fries", category: "snacks", unit: "serving", kcalPerUnit: 320, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "tea", name: "Tea with milk", category: "drinks", unit: "cup", kcalPerUnit: 60, defaultQty: 1, servingSize: "≈150 ml", sizeNote: "Cup size varies; larger cups have more calories", diet: "veg" },
+  { id: "coffee", name: "Coffee with milk", category: "drinks", unit: "cup", kcalPerUnit: 80, defaultQty: 1, servingSize: "≈150 ml", sizeNote: "Cup size varies", diet: "veg" },
+  { id: "black_coffee", name: "Black coffee", category: "drinks", unit: "cup", kcalPerUnit: 5, defaultQty: 1, servingSize: "≈150 ml", diet: "veg" },
+  { id: "lassi", name: "Lassi", category: "drinks", unit: "glass", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈250 ml", diet: "veg" },
+  { id: "smoothie", name: "Fruit smoothie", category: "drinks", unit: "glass", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈250 ml", diet: "veg" },
+  { id: "juice", name: "Fresh juice", category: "drinks", unit: "glass", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈200 ml", sizeNote: "Depends on glass size & fruit used", diet: "veg" },
+  { id: "soda", name: "Soft drink", category: "drinks", unit: "can", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈330 ml", diet: "veg" },
+  { id: "coconut_water", name: "Coconut water", category: "drinks", unit: "glass", kcalPerUnit: 45, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "gulab_jamun", name: "Gulab jamun", category: "sweets", unit: "piece", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈40 g", sizeNote: "Small ~30 g / large ~60 g — adjust quantity", diet: "veg" },
+  { id: "jalebi", name: "Jalebi", category: "sweets", unit: "piece", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈40 g", diet: "veg" },
+  { id: "ladoo", name: "Ladoo", category: "sweets", unit: "piece", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈40 g", diet: "veg" },
+  { id: "barfi", name: "Barfi", category: "sweets", unit: "piece", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "ice_cream", name: "Ice cream", category: "sweets", unit: "scoop", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈60 g", diet: "veg" },
+  { id: "chocolate", name: "Chocolate", category: "sweets", unit: "piece", kcalPerUnit: 50, defaultQty: 2, servingSize: "≈10 g", diet: "veg" },
+  { id: "halwa", name: "Halwa", category: "sweets", unit: "bowl", kcalPerUnit: 300, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "kheer", name: "Kheer", category: "sweets", unit: "bowl", kcalPerUnit: 250, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "ghee", name: "Ghee", category: "fats", unit: "tsp", kcalPerUnit: 45, defaultQty: 1, servingSize: "≈5 g", diet: "veg" },
+  { id: "butter", name: "Butter", category: "fats", unit: "tsp", kcalPerUnit: 34, defaultQty: 1, servingSize: "≈5 g", diet: "veg" },
+  { id: "oil", name: "Cooking oil", category: "fats", unit: "tsp", kcalPerUnit: 40, defaultQty: 1, servingSize: "≈5 ml", diet: "veg" },
+  { id: "cheese", name: "Cheese slice", category: "fats", unit: "slice", kcalPerUnit: 70, defaultQty: 1, servingSize: "≈20 g", diet: "veg" },
+  { id: "avocado", name: "Avocado", category: "fats", unit: "half", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈68 g", diet: "veg" },
+  { id: "chana_boiled", name: "Boiled chana", category: "protein", unit: "cup", kcalPerUnit: 270, defaultQty: 1, servingSize: "≈164 g", diet: "veg" },
+  { id: "chana_masala", name: "Chana masala", category: "protein", unit: "bowl", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈220 g", diet: "veg" },
+  { id: "chana_chaat", name: "Chana chaat", category: "snacks", unit: "plate", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "kala_chana", name: "Kala chana (cooked)", category: "protein", unit: "bowl", kcalPerUnit: 210, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "chana_dal", name: "Chana dal", category: "protein", unit: "bowl", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "sprouted_chana", name: "Sprouted chana", category: "protein", unit: "cup", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "hummus", name: "Hummus", category: "protein", unit: "tbsp", kcalPerUnit: 35, defaultQty: 2, servingSize: "≈15 g", diet: "veg" },
+  { id: "moong_dal", name: "Moong dal", category: "protein", unit: "bowl", kcalPerUnit: 170, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "masoor_dal", name: "Masoor dal", category: "protein", unit: "bowl", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "toor_dal", name: "Toor / arhar dal", category: "protein", unit: "bowl", kcalPerUnit: 190, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "urad_dal", name: "Urad dal", category: "protein", unit: "bowl", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "lobia", name: "Lobia (black-eyed peas)", category: "protein", unit: "bowl", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "kabuli_chana_salad", name: "Kabuli chana salad", category: "protein", unit: "bowl", kcalPerUnit: 230, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "besan_cheela", name: "Besan cheela", category: "grains", unit: "piece", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈80 g", diet: "veg" },
+  { id: "dhokla", name: "Dhokla", category: "snacks", unit: "piece", kcalPerUnit: 70, defaultQty: 2, servingSize: "≈40 g", diet: "veg" },
+  { id: "thepla", name: "Thepla", category: "grains", unit: "piece", kcalPerUnit: 120, defaultQty: 2, servingSize: "≈40 g", diet: "veg" },
+  { id: "bhakri", name: "Bhakri", category: "grains", unit: "piece", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈50 g", diet: "veg" },
+  { id: "missi_roti", name: "Missi roti", category: "grains", unit: "piece", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈50 g", diet: "veg" },
+  { id: "appam", name: "Appam", category: "grains", unit: "piece", kcalPerUnit: 120, defaultQty: 2, servingSize: "≈60 g", diet: "veg" },
+  { id: "pongal", name: "Pongal", category: "grains", unit: "bowl", kcalPerUnit: 260, defaultQty: 1, servingSize: "≈220 g", diet: "veg" },
+  { id: "lemon_rice", name: "Lemon rice", category: "grains", unit: "bowl", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈220 g", diet: "veg" },
+  { id: "curd_rice", name: "Curd rice", category: "grains", unit: "bowl", kcalPerUnit: 250, defaultQty: 1, servingSize: "≈220 g", diet: "veg" },
+  { id: "jeera_rice", name: "Jeera rice", category: "grains", unit: "bowl", kcalPerUnit: 240, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "veg_biryani", name: "Veg biryani", category: "grains", unit: "plate", kcalPerUnit: 380, defaultQty: 1, servingSize: "≈320 g", diet: "veg" },
+  { id: "chicken_biryani", name: "Chicken biryani", category: "grains", unit: "plate", kcalPerUnit: 480, defaultQty: 1, servingSize: "≈350 g", diet: "nonveg" },
+  { id: "mutton_biryani", name: "Mutton biryani", category: "grains", unit: "plate", kcalPerUnit: 520, defaultQty: 1, servingSize: "≈350 g", diet: "nonveg" },
+  { id: "sevai", name: "Sevai / vermicelli", category: "grains", unit: "bowl", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "baingan_bharta", name: "Baingan bharta", category: "veg", unit: "bowl", kcalPerUnit: 160, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "paneer_butter_masala", name: "Paneer butter masala", category: "protein", unit: "bowl", kcalPerUnit: 350, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "palak_paneer", name: "Palak paneer", category: "protein", unit: "bowl", kcalPerUnit: 300, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "matte_paneer", name: "Matar paneer", category: "protein", unit: "bowl", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "malai_kofta", name: "Malai kofta", category: "protein", unit: "bowl", kcalPerUnit: 380, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "veg_kurma", name: "Veg kurma", category: "veg", unit: "bowl", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "kadhi", name: "Kadhi", category: "protein", unit: "bowl", kcalPerUnit: 160, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "rasam", name: "Rasam", category: "veg", unit: "bowl", kcalPerUnit: 50, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "lauki_sabzi", name: "Lauki sabzi", category: "veg", unit: "bowl", kcalPerUnit: 90, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "tinda", name: "Tinda sabzi", category: "veg", unit: "bowl", kcalPerUnit: 100, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "kaddu", name: "Kaddu / pumpkin sabzi", category: "veg", unit: "bowl", kcalPerUnit: 110, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "beans_poriyal", name: "Beans poriyal", category: "veg", unit: "bowl", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈120 g", diet: "veg" },
+  { id: "egg_bhurji", name: "Egg bhurji", category: "protein", unit: "serving", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈150 g", diet: "nonveg" },
+  { id: "egg_curry", name: "Egg curry", category: "protein", unit: "bowl", kcalPerUnit: 250, defaultQty: 1, servingSize: "≈200 g", diet: "nonveg" },
+  { id: "chicken_tikka", name: "Chicken tikka", category: "protein", unit: "serving", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈150 g", diet: "nonveg" },
+  { id: "grilled_chicken", name: "Grilled chicken", category: "protein", unit: "100g", kcalPerUnit: 175, defaultQty: 1, servingSize: "100 g", diet: "nonveg" },
+  { id: "fish_fry", name: "Fish fry", category: "protein", unit: "piece", kcalPerUnit: 220, defaultQty: 1, servingSize: "≈120 g", diet: "nonveg" },
+  { id: "fish_tikka", name: "Fish tikka", category: "protein", unit: "serving", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈140 g", diet: "nonveg" },
+  { id: "mutton_keema", name: "Mutton keema", category: "protein", unit: "bowl", kcalPerUnit: 340, defaultQty: 1, servingSize: "≈180 g", diet: "nonveg" },
+  { id: "butter_chicken", name: "Butter chicken", category: "protein", unit: "bowl", kcalPerUnit: 400, defaultQty: 1, servingSize: "≈220 g", diet: "nonveg" },
+  { id: "tandoori_chicken", name: "Tandoori chicken", category: "protein", unit: "piece", kcalPerUnit: 250, defaultQty: 1, servingSize: "≈150 g", diet: "nonveg" },
+  { id: "chicken_soup", name: "Chicken soup", category: "protein", unit: "bowl", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈250 ml", diet: "nonveg" },
+  { id: "egg_white", name: "Egg white", category: "protein", unit: "piece", kcalPerUnit: 17, defaultQty: 3, servingSize: "≈33 g", diet: "nonveg" },
+  { id: "pear", name: "Pear", category: "fruit", unit: "piece", kcalPerUnit: 100, defaultQty: 1, servingSize: "≈180 g", diet: "veg" },
+  { id: "pineapple", name: "Pineapple", category: "fruit", unit: "cup", kcalPerUnit: 82, defaultQty: 1, servingSize: "≈165 g", diet: "veg" },
+  { id: "kiwi", name: "Kiwi", category: "fruit", unit: "piece", kcalPerUnit: 42, defaultQty: 1, servingSize: "≈75 g", diet: "veg" },
+  { id: "chickoo", name: "Chikoo / sapota", category: "fruit", unit: "piece", kcalPerUnit: 95, defaultQty: 1, servingSize: "≈100 g", diet: "veg" },
+  { id: "muskmelon", name: "Muskmelon", category: "fruit", unit: "cup", kcalPerUnit: 54, defaultQty: 1, servingSize: "≈160 g", diet: "veg" },
+  { id: "fruit_chaat", name: "Fruit chaat", category: "fruit", unit: "bowl", kcalPerUnit: 120, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "peanuts", name: "Roasted peanuts", category: "snacks", unit: "handful", kcalPerUnit: 160, defaultQty: 1, servingSize: "≈28 g", diet: "veg" },
+  { id: "makhana", name: "Roasted makhana", category: "snacks", unit: "cup", kcalPerUnit: 100, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "khakhra", name: "Khakhra", category: "snacks", unit: "piece", kcalPerUnit: 90, defaultQty: 1, servingSize: "≈25 g", diet: "veg" },
+  { id: "mathri", name: "Mathri", category: "snacks", unit: "piece", kcalPerUnit: 70, defaultQty: 2, servingSize: "≈15 g", diet: "veg" },
+  { id: "pav_bhaji", name: "Pav bhaji", category: "snacks", unit: "plate", kcalPerUnit: 400, defaultQty: 1, servingSize: "≈300 g", diet: "veg" },
+  { id: "vada_pav", name: "Vada pav", category: "snacks", unit: "piece", kcalPerUnit: 290, defaultQty: 1, servingSize: "≈150 g", diet: "veg" },
+  { id: "chole_bhature", name: "Chole bhature", category: "snacks", unit: "plate", kcalPerUnit: 550, defaultQty: 1, servingSize: "≈350 g", diet: "veg" },
+  { id: "aloo_tikki", name: "Aloo tikki", category: "snacks", unit: "piece", kcalPerUnit: 150, defaultQty: 1, servingSize: "≈70 g", diet: "veg" },
+  { id: "dahi_bhalla", name: "Dahi bhalla", category: "snacks", unit: "plate", kcalPerUnit: 280, defaultQty: 1, servingSize: "≈200 g", diet: "veg" },
+  { id: "buttermilk", name: "Buttermilk / chaas", category: "drinks", unit: "glass", kcalPerUnit: 50, defaultQty: 1, servingSize: "≈200 ml", diet: "veg" },
+  { id: "nimbu_pani", name: "Nimbu pani", category: "drinks", unit: "glass", kcalPerUnit: 60, defaultQty: 1, servingSize: "≈250 ml", diet: "veg" },
+  { id: "sugarcane_juice", name: "Sugarcane juice", category: "drinks", unit: "glass", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈250 ml", diet: "veg" },
+  { id: "protein_shake", name: "Protein shake", category: "drinks", unit: "glass", kcalPerUnit: 200, defaultQty: 1, servingSize: "≈300 ml", diet: "both" },
+  { id: "rasgulla", name: "Rasgulla", category: "sweets", unit: "piece", kcalPerUnit: 140, defaultQty: 1, servingSize: "≈40 g", diet: "veg" },
+  { id: "rasmalai", name: "Rasmalai", category: "sweets", unit: "piece", kcalPerUnit: 180, defaultQty: 1, servingSize: "≈50 g", diet: "veg" },
+  { id: "mysore_pak", name: "Mysore pak", category: "sweets", unit: "piece", kcalPerUnit: 160, defaultQty: 1, servingSize: "≈30 g", diet: "veg" },
+  { id: "payasam", name: "Payasam", category: "sweets", unit: "bowl", kcalPerUnit: 260, defaultQty: 1, servingSize: "≈150 g", diet: "veg" }
+];
+
+export function searchFoodLibrary(query = "", category = "", dietPreference = "") {
+  const q = String(query || "").trim().toLowerCase();
+  const cat = String(category || "").trim().toLowerCase();
+  const pref = String(dietPreference || "").trim().toLowerCase();
+
+  return FOOD_LIBRARY.filter((item) => {
+    const matchQ =
+      !q ||
+      item.name.toLowerCase().includes(q) ||
+      item.category.includes(q) ||
+      String(item.id || "").includes(q);
+    const matchC = !cat || cat === "all" || item.category === cat;
+
+    // Veg preference: hide nonveg for browse and search until client clears the filter.
+    let matchDiet = true;
+    if (pref === "veg") {
+      matchDiet = item.diet !== "nonveg";
+    }
+
+    return matchQ && matchC && matchDiet;
+  });
+}
+
+export function getFoodById(id) {
+  return FOOD_LIBRARY.find((item) => item.id === id) || null;
+}
+
+export function calcFoodCalories(food, quantity) {
+  const qty = Number(quantity);
+  if (!food || !qty || Number.isNaN(qty) || qty <= 0) return 0;
+  return Math.round(food.kcalPerUnit * qty);
+}
