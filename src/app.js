@@ -3,6 +3,7 @@ import cors from "cors";
 import morgan from "morgan";
 import apiRoutes from "./routes/index.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import { health } from "./modules/system/system.controller.js";
 
 export function createApp() {
   const app = express();
@@ -13,15 +14,8 @@ export function createApp() {
     app.use(morgan("dev"));
   }
 
-  app.get("/health", (req, res) => {
-    res.json({
-      success: true,
-      status: "ok",
-      running: true,
-      env: process.env.NODE_ENV || "development",
-      message: "FitAI backend is running",
-    });
-  });
+  // Root liveness (Render Health Check Path: /health)
+  app.get("/health", health);
 
   app.use("/api/v1", apiRoutes);
 

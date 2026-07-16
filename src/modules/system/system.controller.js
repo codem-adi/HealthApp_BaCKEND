@@ -1,8 +1,24 @@
 import mongoose from "mongoose";
 
 /**
- * Liveness + readiness for the mobile app boot screen.
- * AI is optional — app works for login, tracking, and reminders without it.
+ * Simple liveness probe — process is up (no DB required).
+ * Use for Render / load balancer health checks.
+ */
+export function health(req, res) {
+  res.json({
+    success: true,
+    status: "ok",
+    running: true,
+    service: "fitai-backend",
+    env: process.env.NODE_ENV || "development",
+    message: "FitAI backend is running",
+    timestamp: new Date().toISOString(),
+  });
+}
+
+/**
+ * Readiness probe — DB + optional AI config.
+ * AI is optional; app works for login, tracking, and reminders without it.
  */
 export async function ready(req, res) {
   const dbUp = mongoose.connection.readyState === 1;

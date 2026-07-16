@@ -13,6 +13,7 @@ import systemRoutes from "../modules/system/system.routes.js";
 
 const router = Router();
 
+// Public probes first (before authenticated /health/* metrics)
 router.use(systemRoutes);
 router.use("/auth", authRoutes);
 router.use("/onboarding", onboardingRoutes);
